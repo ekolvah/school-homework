@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Дневник: задания и оценки</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root { color-scheme: light dark;
+  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#66655f;
+  --grid:#e1e0d9; --axis:#c3c2b7; --spark:#898781; --accent:#2a78d6; --accent-ink:#1c5cab; --accent-wash:rgba(42,120,214,.10);
+  --good:#006300; --bad:#b42f2f; --warn:#8a5300; --chip:#efeee9; --border:rgba(11,11,11,.10); }
+@media (prefers-color-scheme: dark) { :root {
+  --page:#0d0d0d; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#a3a29b;
+  --grid:#2c2c2a; --axis:#383835; --spark:#898781; --accent:#3987e5; --accent-ink:#6da7ec; --accent-wash:rgba(57,135,229,.16);
+  --good:#0ca30c; --bad:#ef7b7b; --warn:#e0a54a; --chip:#262624; --border:rgba(255,255,255,.10); } }
+* { box-sizing:border-box; }
+html { scroll-padding-top:64px; }
+body { margin:0; background:var(--page); color:var(--ink);
+  font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust:100%; }
+.wrap { max-width:760px; margin:0 auto; padding:0 16px; }
+header.top { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--page) 88%, transparent);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+header.top .wrap { display:flex; align-items:center; gap:12px; height:56px; }
+header.top b { font-size:1rem; font-weight:650; margin-right:auto; }
+.tabs { display:flex; gap:4px; background:var(--chip); padding:3px; border-radius:99px; }
+.tabs a { color:var(--ink2); text-decoration:none; font-size:.9rem; font-weight:600; padding:5px 12px;
+  border-radius:99px; min-height:32px; display:inline-flex; align-items:center; gap:6px; }
+.tabs a[aria-current] { background:var(--surface); color:var(--ink); box-shadow:0 1px 2px var(--border); }
+.tabs .n { font-variant-numeric:tabular-nums; color:var(--muted); font-weight:500; }
+main { padding:8px 0 48px; }
+section.block { padding-top:24px; }
+h2 { font-size:1.35rem; line-height:1.25; margin:0 0 4px; }
+h3 { font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:28px 0 8px; font-weight:650; }
+.lede { color:var(--ink2); margin:0 0 8px; font-size:.95rem; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:12px; }
+.day { margin:20px 0 8px; font-weight:650; display:flex; gap:8px; align-items:center; }
+.rel { font-size:.8rem; font-weight:650; padding:2px 9px; border-radius:99px; background:var(--chip); }
+.rel.today { color:var(--bad); } .rel.tomorrow { color:var(--warn); }
+.hw { padding:12px 14px; margin:8px 0; }
+.hw .subj { font-size:.85rem; color:var(--ink2); display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.badge { font-size:.72rem; font-weight:650; color:var(--accent-ink); background:var(--accent-wash); padding:1px 7px; border-radius:99px; }
+.hw .title { font-weight:620; margin:2px 0 0; }
+.hw .task { margin:4px 0 0; color:var(--ink); overflow-wrap:anywhere; }
+.hw .files { margin:6px 0 0; font-size:.85rem; color:var(--muted); overflow-wrap:anywhere; }
+.empty { color:var(--ink2); padding:16px; text-align:center; }
+.kpi { display:grid; grid-template-columns:auto 1fr; gap:4px 20px; padding:16px; align-items:end; }
+.kpi .lbl { grid-column:1 / -1; font-size:.85rem; color:var(--ink2); }
+.kpi .big { font-size:3rem; font-weight:650; line-height:1; letter-spacing:-.02em; }
+.kpi .big small { font-size:1.25rem; font-weight:600; color:var(--ink2); margin-left:6px; letter-spacing:0; }
+.kpi .side { font-size:.9rem; color:var(--ink2); padding-bottom:4px; }
+.kpi .chart { grid-column:1 / -1; margin-top:8px; max-width:460px; }
+.up { color:var(--good); font-weight:650; } .down { color:var(--bad); font-weight:650; } .flat { color:var(--ink2); font-weight:650; }
+.chip { display:inline-block; font-size:.75rem; font-weight:600; color:var(--ink2); background:var(--chip); padding:1px 8px; border-radius:99px; vertical-align:2px; }
+.rows { padding:4px 0; }
+.row { display:grid; grid-template-columns:minmax(0,1fr) 84px 64px 52px; gap:10px; align-items:center;
+  padding:10px 14px; border-top:1px solid var(--border); }
+.row:first-child { border-top:0; }
+.row .nm { font-weight:600; overflow-wrap:anywhere; line-height:1.25; }
+.row .sub { display:block; font-size:.8rem; color:var(--muted); font-weight:400; }
+.row .val { text-align:right; font-size:1.15rem; font-weight:650; white-space:nowrap; }
+.row .val small { font-size:.8rem; color:var(--ink2); font-weight:600; margin-left:3px; }
+.row .dl { text-align:right; font-size:.85rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.row.none .val { color:var(--muted); font-weight:500; font-size:.9rem; }
+svg { display:block; overflow:visible; }
+svg text { fill:var(--muted); font-size:11px; font-family:inherit; }
+svg .gl { stroke:var(--grid); stroke-width:1; }
+svg .ln { fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+svg .ln.acc { stroke:var(--accent); } svg .ln.sp { stroke:var(--spark); }
+svg .area { fill:var(--accent-wash); }
+svg .dot { stroke:var(--surface); stroke-width:2; }
+svg .dot.acc { fill:var(--accent); } svg .dot.sp { fill:var(--spark); }
+svg .hit { fill:transparent; cursor:default; outline:none; }
+svg .hit:focus-visible { stroke:var(--accent); stroke-width:2; }
+svg .val-lbl { fill:var(--ink); font-weight:650; font-size:12px; }
+svg .dot.up { fill:var(--good); } svg .dot.down { fill:var(--bad); }
+svg .today { stroke:var(--axis); stroke-width:1; stroke-dasharray:3 3; }
+svg .dl-lbl { font-size:10.5px; font-weight:650; pointer-events:none; } svg .dl-lbl.up { fill:var(--good); } svg .dl-lbl.down { fill:var(--bad); }
+.hist { padding:0 14px 12px; }
+.hist .chart { max-width:480px; }
+.hist .cap { font-size:.8rem; color:var(--muted); margin:2px 0 0; }
+.hist .warn { color:var(--warn); }
+#tip { position:fixed; z-index:10; pointer-events:none; background:var(--ink); color:var(--page);
+  font-size:.8rem; padding:5px 9px; border-radius:8px; white-space:nowrap; transform:translate(-50%, calc(-100% - 10px)); }
+#tip b { font-size:.95rem; }
+details { margin-top:16px; }
+summary { cursor:pointer; color:var(--accent-ink); font-weight:600; padding:8px 0; min-height:44px; display:flex; align-items:center; }
+.tbl { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.9rem; font-variant-numeric:tabular-nums; }
+th, td { padding:8px 10px; text-align:right; border-bottom:1px solid var(--border); white-space:nowrap; }
+th:first-child, td:first-child { text-align:left; position:sticky; left:0; background:var(--surface); }
+thead th { color:var(--ink2); font-weight:600; font-size:.8rem; }
+td.na { color:var(--muted); }
+.note { font-size:.85rem; color:var(--ink2); margin:12px 0 0; }
+footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); font-size:.85rem; color:var(--muted); }
+@media (max-width:420px) {
+  .row { grid-template-columns:minmax(0,1fr) 64px 56px 44px; gap:8px; padding:10px 12px; }
+  .kpi .big { font-size:2.6rem; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<b>Дневник</b>
+<nav class="tabs" aria-label="Разделы"><a href="#hw" aria-current="true">Задания <span class="n" id="hw-n"></span></a><a href="#grades">Оценки</a></nav>
+</div></header>
+<main class="wrap">
+<section class="block" id="hw">
+<h2>Домашние задания</h2>
+<p class="lede" id="hw-lede">Дата — срок сдачи. Обновлено 04.12.2026 в 23:07 (Кипр).</p>
+<section data-due="2026-12-03"><div class="day">03.12, чт<span class="rel" hidden></span></div>
+<article class="hw card"><div class="subj">English SL <span class="badge">ключевой</span></div><div class="title">Speaking Test</div><p class="task">Study the Handout with 10 speaking topics</p></article>
+<article class="hw card"><div class="subj">Art</div><div class="title">Complete 5x pages for your final project</div><p class="task">Your last page should include experiments with various materials and techniques. Please complete this page at home by thursday. If you have other uncompleted pages, please make sure to finish those also. Finally begin thinking about and testing options for your final work.</p></article>
+</section>
+<section data-due="2026-12-04"><div class="day">04.12, пт<span class="rel" hidden></span></div>
+<article class="hw card"><div class="subj">English SL <span class="badge">ключевой</span></div><div class="title">Test Writing Task - Improve your mark</div><p class="task">rewrite your writing tasks ex.5 &amp; 6 in your notebooks</p></article>
+<article class="hw card"><div class="subj">Mathematics <span class="badge">ключевой</span></div><div class="title">Week 13 (Sine and Cosine Rule)</div><p class="task">Complete the exam-style questions in the attached file. Paper copies have also been given to students. Use a calculator only for the questions where calculator use is specified. For all other questions, complete the work without a calculator. Show all working clearly. I&#x27;m also sending lesson presen…</p><p class="files">Файлы в дневнике: 01_Weekly_Lessons.pdf, 02_Homework_40min.pdf, 04_Extended_20min.pdf</p></article>
+</section>
+<section data-due="2026-12-07"><div class="day">07.12, пн<span class="rel" hidden></span></div>
+<article class="hw card"><div class="subj">English SL <span class="badge">ключевой</span></div><div class="title">Green Book pages 54-62</div></article>
+<article class="hw card"><div class="subj">Biology</div><div class="title">Cardiovascular System – Key Diagrams</div><p class="task">Dear students, Please find attached the key diagrams of the cardiovascular system. Use them to revise the structure of the heart, blood vessels and blood circulation. Make sure you can label the diagrams correctly and explain how blood flows through the heart and around the body.</p><p class="files">Файлы в дневнике: image.jpg, image.jpg, image.jpg, image.jpg, image.jpg, image.jpg, image.jpg, image.jpg, image.jpg, image.jpg, image.jpg, image.jpg, image.jpg, image.jpg, image.jpg, image.jpg, image.jpg, image.jpg</p></article>
+</section>
+<section data-due="2026-12-08"><div class="day">08.12, вт<span class="rel" hidden></span></div>
+<article class="hw card"><div class="subj">English SL <span class="badge">ключевой</span></div><div class="title">Writing skills worksheet 1 exercise gap filling</div></article>
+</section>
+<section data-due="2026-12-10"><div class="day">10.12, чт<span class="rel" hidden></span></div>
+<article class="hw card"><div class="subj">Art</div><div class="title">Assessment day</div><p class="task">Complete all unfinished tasks for assessment from the project checklist and begin your final work</p><p class="files">Файлы в дневнике: Screenshot-2026-12-04-142650.png</p></article>
+</section>
+<p class="empty card" id="hw-empty" hidden>Заданий со сроком с сегодняшнего дня нет.</p>
+</section>
+<section class="block" id="grades"><h2>Оценки по триместрам</h2><p class="lede">Итог по каждому предмету в процентах и буквой. Обновлено 04.12.2026.</p><div class="kpi card"><div class="lbl">Средний балл (GPA), 2026/27, триместр 1 <span class="chip">идёт</span></div><div class="big">64<small>D</small></div><div class="side"><span class="up" title="выше, чем в прошлом триместре">▲ 7</span> к прошлому триместру</div><div class="chart"><svg viewBox="0 0 330 160" width="100%" role="img" aria-label="GPA по триместрам: 2025/26, триместр 1 — 59, 2025/26, триместр 2 — 59, 2025/26, триместр 3 — 57, 2026/27, триместр 1 — 64"><line class="gl" x1="26" x2="312" y1="124.0" y2="124.0"/><text x="20" y="128.0" text-anchor="end">40</text><text x="320" y="118.8">F</text><line class="gl" x1="26" x2="312" y1="105.7" y2="105.7"/><text x="20" y="109.7" text-anchor="end">50</text><text x="320" y="100.5">E</text><line class="gl" x1="26" x2="312" y1="87.3" y2="87.3"/><text x="20" y="91.3" text-anchor="end">60</text><text x="320" y="82.2">D</text><line class="gl" x1="26" x2="312" y1="69.0" y2="69.0"/><text x="20" y="73.0" text-anchor="end">70</text><text x="320" y="63.8">C</text><line class="gl" x1="26" x2="312" y1="50.7" y2="50.7"/><text x="20" y="54.7" text-anchor="end">80</text><text x="320" y="45.5">B</text><line class="gl" x1="26" x2="312" y1="32.3" y2="32.3"/><text x="20" y="36.3" text-anchor="end">90</text><text x="320" y="27.2">A</text><line class="gl" x1="26" x2="312" y1="14.0" y2="14.0"/><text x="20" y="18.0" text-anchor="end">100</text><text x="61.8" y="142" text-anchor="middle">Т1</text><text x="133.2" y="142" text-anchor="middle">Т2</text><text x="204.8" y="142" text-anchor="middle">Т3</text><text x="276.2" y="142" text-anchor="middle">Т1</text><text x="133.2" y="156" text-anchor="middle">2025/26</text><text x="276.2" y="156" text-anchor="middle">2026/27</text><path class="area" d="M61.8,124.0 L61.8,89.2 L133.2,89.2 L204.8,92.8 L276.2,80.0 L276.2,124.0Z"/><polyline class="ln acc" points="61.8,89.2 133.2,89.2 204.8,92.8 276.2,80.0"/><circle class="dot acc" cx="61.8" cy="89.2" r="4.5"/><circle class="hit" tabindex="0" cx="61.8" cy="89.2" r="16" data-v="59 E" data-t="2025/26, триместр 1"><title>2025/26, триместр 1: 59</title></circle><circle class="dot acc" cx="133.2" cy="89.2" r="4.5"/><circle class="hit" tabindex="0" cx="133.2" cy="89.2" r="16" data-v="59 E" data-t="2025/26, триместр 2"><title>2025/26, триместр 2: 59</title></circle><circle class="dot acc" cx="204.8" cy="92.8" r="4.5"/><circle class="hit" tabindex="0" cx="204.8" cy="92.8" r="16" data-v="57 E" data-t="2025/26, триместр 3"><title>2025/26, триместр 3: 57</title></circle><circle class="dot acc" cx="276.2" cy="80.0" r="4.5"/><circle class="hit" tabindex="0" cx="276.2" cy="80.0" r="16" data-v="64 D" data-t="2026/27, триместр 1"><title>2026/27, триместр 1: 64</title></circle><text class="val-lbl" x="276.2" y="68.0" text-anchor="middle">64</text></svg></div></div><h3>Ключевые предметы</h3><div class="card rows"><div class="row" title="Т1 2025/26: 70, Т2 2025/26: 65, Т3 2025/26: 70, Т1 2026/27: 65"><div class="nm">Mathematics</div><div><svg width="84" height="30" viewBox="0 0 84 30" aria-hidden="true"><line class="gl" x1="0" x2="84" y1="15.0" y2="15.0"/><polyline class="ln sp" points="5.0,11.0 29.7,12.0 54.3,11.0 79.0,12.0"/><circle class="dot sp" cx="5.0" cy="11.0" r="2.5"/><circle class="dot sp" cx="29.7" cy="12.0" r="2.5"/><circle class="dot sp" cx="54.3" cy="11.0" r="2.5"/><circle class="dot acc" cx="79.0" cy="12.0" r="4"/></svg></div><div class="val">65<small>D</small></div><div class="dl"><span class="down" title="ниже, чем в прошлом триместре">▼ 5</span></div></div><div class="hist"><div class="chart"><svg viewBox="0 0 340 160" width="100%" role="img" aria-label="Итог за триместр по дням: 26.10 — 65,0"><line class="gl" x1="26" x2="330" y1="138.0" y2="138.0"/><text x="20" y="142.0" text-anchor="end">0</text><line class="gl" x1="26" x2="330" y1="106.0" y2="106.0"/><text x="20" y="110.0" text-anchor="end">25</text><line class="gl" x1="26" x2="330" y1="74.0" y2="74.0"/><text x="20" y="78.0" text-anchor="end">50</text><line class="gl" x1="26" x2="330" y1="42.0" y2="42.0"/><text x="20" y="46.0" text-anchor="end">75</text><line class="gl" x1="26" x2="330" y1="10.0" y2="10.0"/><text x="20" y="14.0" text-anchor="end">100</text><text x="60.1" y="154" text-anchor="middle">сен</text><line class="gl" x1="94.2" x2="94.2" y1="10.0" y2="142.0"/><text x="136.8" y="154" text-anchor="middle">окт</text><line class="gl" x1="182.3" x2="182.3" y1="10.0" y2="142.0"/><text x="224.9" y="154" text-anchor="middle">ноя</text><line class="gl" x1="267.5" x2="267.5" y1="10.0" y2="142.0"/><text x="298.7" y="154" text-anchor="middle">дек</text><line class="today" x1="276.0" x2="276.0" y1="10.0" y2="138.0"/><path class="ln acc" d="M165.2,54.8 H276.0"/><circle class="dot acc" cx="165.2" cy="54.8" r="4"/><circle class="hit" tabindex="0" cx="165.2" cy="54.8" r="10" data-v="65,0" data-t="26.10 · SA 65"><title>65,0 · 26.10 · SA 65</title></circle></svg></div><p class="cap">Как менялся итог за 2026/27, триместр 1: линия — точный итог после оценок дня (портал округляет его до 5: 65,0 → 65). Нажмите на точку — дата и оценки этого дня.</p></div><div class="row none" title="Т1 2025/26: 50, Т2 2025/26: 70, Т3 2025/26: 50"><div class="nm">Physics<span class="sub">нет оценок с 2025/26 Т3 (было 50)</span></div><div><svg width="84" height="30" viewBox="0 0 84 30" aria-hidden="true"><line class="gl" x1="0" x2="84" y1="15.0" y2="15.0"/><polyline class="ln sp" points="5.0,15.0 29.7,11.0 54.3,15.0"/><circle class="dot sp" cx="5.0" cy="15.0" r="2.5"/><circle class="dot sp" cx="29.7" cy="11.0" r="2.5"/><circle class="dot sp" cx="54.3" cy="15.0" r="2.5"/></svg></div><div class="val">—</div><div class="dl"><span class="flat">—</span></div></div><div class="row" title="Т1 2025/26: 40, Т2 2025/26: 40, Т3 2025/26: 45, Т1 2026/27: 45"><div class="nm">English SL</div><div><svg width="84" height="30" viewBox="0 0 84 30" aria-hidden="true"><line class="gl" x1="0" x2="84" y1="15.0" y2="15.0"/><polyline class="ln sp" points="5.0,17.0 29.7,17.0 54.3,16.0 79.0,16.0"/><circle class="dot sp" cx="5.0" cy="17.0" r="2.5"/><circle class="dot sp" cx="29.7" cy="17.0" r="2.5"/><circle class="dot sp" cx="54.3" cy="16.0" r="2.5"/><circle class="dot acc" cx="79.0" cy="16.0" r="4"/></svg></div><div class="val">45<small>F</small></div><div class="dl"><span class="flat" title="как в прошлом триместре">= 0</span></div></div><div class="hist"><div class="chart"><svg viewBox="0 0 340 160" width="100%" role="img" aria-label="Итог за триместр по дням: 14.09 — 76,0, 16.09 — 68,0, 22.09 — 68,7, 23.09 — 76,5, 24.09 — 58,2, 28.09 — 54,9, 05.10 — 55,5, 08.10 — 45,9, 12.10 — 45,5, 14.10 — 45,5, 19.10 — 43,2, 21.10 — 44,1, 22.10 — 47,8, 04.11 — 47,4, 09.11 — 48,0, 12.11 — 46,9, 17.11 — 46,7, 25.11 — 46,0, 27.11 — 45,8, 02.12 — 45,7, 03.12 — 46,5"><line class="gl" x1="26" x2="330" y1="138.0" y2="138.0"/><text x="20" y="142.0" text-anchor="end">0</text><line class="gl" x1="26" x2="330" y1="106.0" y2="106.0"/><text x="20" y="110.0" text-anchor="end">25</text><line class="gl" x1="26" x2="330" y1="74.0" y2="74.0"/><text x="20" y="78.0" text-anchor="end">50</text><line class="gl" x1="26" x2="330" y1="42.0" y2="42.0"/><text x="20" y="46.0" text-anchor="end">75</text><line class="gl" x1="26" x2="330" y1="10.0" y2="10.0"/><text x="20" y="14.0" text-anchor="end">100</text><text x="60.1" y="154" text-anchor="middle">сен</text><line class="gl" x1="94.2" x2="94.2" y1="10.0" y2="142.0"/><text x="136.8" y="154" text-anchor="middle">окт</text><line class="gl" x1="182.3" x2="182.3" y1="10.0" y2="142.0"/><text x="224.9" y="154" text-anchor="middle">ноя</text><line class="gl" x1="267.5" x2="267.5" y1="10.0" y2="142.0"/><text x="298.7" y="154" text-anchor="middle">дек</text><line class="today" x1="276.0" x2="276.0" y1="10.0" y2="138.0"/><path class="ln acc" d="M45.9,40.7 H51.6 V51.0 H68.6 V50.1 H71.5 V40.1 H74.3 V63.5 H85.7 V67.7 H105.6 V67.0 H114.1 V79.2 H125.4 V79.8 H131.1 V79.8 H145.3 V82.7 H151.0 V81.6 H153.9 V76.8 H190.8 V77.3 H205.0 V76.6 H213.5 V78.0 H227.7 V78.2 H250.4 V79.1 H256.1 V79.4 H270.3 V79.5 H273.2 V78.5 H276.0"/><circle class="dot acc" cx="45.9" cy="40.7" r="4"/><circle class="dot acc down" cx="51.6" cy="51.0" r="4"/><circle class="dot acc up" cx="68.6" cy="50.1" r="4"/><circle class="dot acc up" cx="71.5" cy="40.1" r="4"/><circle class="dot acc down" cx="74.3" cy="63.5" r="4"/><circle class="dot acc down" cx="85.7" cy="67.7" r="4"/><circle class="dot acc up" cx="105.6" cy="67.0" r="4"/><circle class="dot acc down" cx="114.1" cy="79.2" r="4"/><circle class="dot acc down" cx="125.4" cy="79.8" r="4"/><circle class="dot acc" cx="131.1" cy="79.8" r="4"/><circle class="dot acc down" cx="145.3" cy="82.7" r="4"/><circle class="dot acc up" cx="151.0" cy="81.6" r="4"/><circle class="dot acc up" cx="153.9" cy="76.8" r="4"/><circle class="dot acc down" cx="190.8" cy="77.3" r="4"/><circle class="dot acc up" cx="205.0" cy="76.6" r="4"/><circle class="dot acc down" cx="213.5" cy="78.0" r="4"/><circle class="dot acc down" cx="227.7" cy="78.2" r="4"/><circle class="dot acc down" cx="250.4" cy="79.1" r="4"/><circle class="dot acc down" cx="256.1" cy="79.4" r="4"/><circle class="dot acc down" cx="270.3" cy="79.5" r="4"/><circle class="dot acc up" cx="273.2" cy="78.5" r="4"/><text class="dl-lbl down" x="80.3" y="77.5">−18,3</text><text class="dl-lbl down" x="120.1" y="93.2">−9,6</text><text class="dl-lbl up" x="77.5" y="33.1">+7,8</text><circle class="hit" tabindex="0" cx="45.9" cy="40.7" r="10" data-v="76,0" data-t="14.09 · HW 76"><title>76,0 · 14.09 · HW 76</title></circle><circle class="hit" tabindex="0" cx="51.6" cy="51.0" r="10" data-v="68,0" data-t="16.09 · HW 60"><title>68,0 · 16.09 · HW 60</title></circle><circle class="hit" tabindex="0" cx="68.6" cy="50.1" r="10" data-v="68,7" data-t="22.09 · HW 70"><title>68,7 · 22.09 · HW 70</title></circle><circle class="hit" tabindex="0" cx="71.5" cy="40.1" r="10" data-v="76,5" data-t="23.09 · HW 100"><title>76,5 · 23.09 · HW 100</title></circle><circle class="hit" tabindex="0" cx="74.3" cy="63.5" r="10" data-v="58,2" data-t="24.09 · CW 40"><title>58,2 · 24.09 · CW 40</title></circle><circle class="hit" tabindex="0" cx="85.7" cy="67.7" r="10" data-v="54,9" data-t="28.09 · SA 54, SA 54"><title>54,9 · 28.09 · SA 54, SA 54</title></circle><circle class="hit" tabindex="0" cx="105.6" cy="67.0" r="10" data-v="55,5" data-t="05.10 · HW 100"><title>55,5 · 05.10 · HW 100</title></circle><circle class="hit" tabindex="0" cx="114.1" cy="79.2" r="10" data-v="45,9" data-t="08.10 · SA 17"><title>45,9 · 08.10 · SA 17</title></circle><circle class="hit" tabindex="0" cx="125.4" cy="79.8" r="10" data-v="45,5" data-t="12.10 · HW 60"><title>45,5 · 12.10 · HW 60</title></circle><circle class="hit" tabindex="0" cx="131.1" cy="79.8" r="10" data-v="45,5" data-t="14.10 · CW 40"><title>45,5 · 14.10 · CW 40</title></circle><circle class="hit" tabindex="0" cx="145.3" cy="82.7" r="10" data-v="43,2" data-t="19.10 · SA 30"><title>43,2 · 19.10 · SA 30</title></circle><circle class="hit" tabindex="0" cx="151.0" cy="81.6" r="10" data-v="44,1" data-t="21.10 · CW 63"><title>44,1 · 21.10 · CW 63</title></circle><circle class="hit" tabindex="0" cx="153.9" cy="76.8" r="10" data-v="47,8" data-t="22.10 · SA 63"><title>47,8 · 22.10 · SA 63</title></circle><circle class="hit" tabindex="0" cx="190.8" cy="77.3" r="10" data-v="47,4" data-t="04.11 · HW 50"><title>47,4 · 04.11 · HW 50</title></circle><circle class="hit" tabindex="0" cx="205.0" cy="76.6" r="10" data-v="48,0" data-t="09.11 · CW 70"><title>48,0 · 09.11 · CW 70</title></circle><circle class="hit" tabindex="0" cx="213.5" cy="78.0" r="10" data-v="46,9" data-t="12.11 · SA 35"><title>46,9 · 12.11 · SA 35</title></circle><circle class="hit" tabindex="0" cx="227.7" cy="78.2" r="10" data-v="46,7" data-t="17.11 · HW 60"><title>46,7 · 17.11 · HW 60</title></circle><circle class="hit" tabindex="0" cx="250.4" cy="79.1" r="10" data-v="46,0" data-t="25.11 · HW 14"><title>46,0 · 25.11 · HW 14</title></circle><circle class="hit" tabindex="0" cx="256.1" cy="79.4" r="10" data-v="45,8" data-t="27.11 · SA 40"><title>45,8 · 27.11 · SA 40</title></circle><circle class="hit" tabindex="0" cx="270.3" cy="79.5" r="10" data-v="45,7" data-t="02.12 · HW 63"><title>45,7 · 02.12 · HW 63</title></circle><circle class="hit" tabindex="0" cx="273.2" cy="78.5" r="10" data-v="46,5" data-t="03.12 · SA 50"><title>46,5 · 03.12 · SA 50</title></circle></svg></div><p class="cap">Как менялся итог за 2026/27, триместр 1: линия — точный итог после оценок дня (портал округляет его до 5: 46,5 → 45). Нажмите на точку — дата и оценки этого дня.</p></div><div class="row" title="Т1 2025/26: 70, Т2 2025/26: 75, Т3 2025/26: 70, Т1 2026/27: 55"><div class="nm">Computing</div><div><svg width="84" height="30" viewBox="0 0 84 30" aria-hidden="true"><line class="gl" x1="0" x2="84" y1="15.0" y2="15.0"/><polyline class="ln sp" points="5.0,11.0 29.7,10.0 54.3,11.0 79.0,14.0"/><circle class="dot sp" cx="5.0" cy="11.0" r="2.5"/><circle class="dot sp" cx="29.7" cy="10.0" r="2.5"/><circle class="dot sp" cx="54.3" cy="11.0" r="2.5"/><circle class="dot acc" cx="79.0" cy="14.0" r="4"/></svg></div><div class="val">55<small>E</small></div><div class="dl"><span class="down" title="ниже, чем в прошлом триместре">▼ 15</span></div></div><div class="hist"><div class="chart"><svg viewBox="0 0 340 160" width="100%" role="img" aria-label="Итог за триместр по дням: 21.09 — 95,0, 29.09 — 85,7, 06.10 — 49,5, 13.10 — 52,3, 20.10 — 60,2, 12.11 — 58,1, 19.11 — 56,5"><line class="gl" x1="26" x2="330" y1="138.0" y2="138.0"/><text x="20" y="142.0" text-anchor="end">0</text><line class="gl" x1="26" x2="330" y1="106.0" y2="106.0"/><text x="20" y="110.0" text-anchor="end">25</text><line class="gl" x1="26" x2="330" y1="74.0" y2="74.0"/><text x="20" y="78.0" text-anchor="end">50</text><line class="gl" x1="26" x2="330" y1="42.0" y2="42.0"/><text x="20" y="46.0" text-anchor="end">75</text><line class="gl" x1="26" x2="330" y1="10.0" y2="10.0"/><text x="20" y="14.0" text-anchor="end">100</text><text x="60.1" y="154" text-anchor="middle">сен</text><line class="gl" x1="94.2" x2="94.2" y1="10.0" y2="142.0"/><text x="136.8" y="154" text-anchor="middle">окт</text><line class="gl" x1="182.3" x2="182.3" y1="10.0" y2="142.0"/><text x="224.9" y="154" text-anchor="middle">ноя</text><line class="gl" x1="267.5" x2="267.5" y1="10.0" y2="142.0"/><text x="298.7" y="154" text-anchor="middle">дек</text><line class="today" x1="276.0" x2="276.0" y1="10.0" y2="138.0"/><path class="ln acc" d="M65.8,16.4 H88.5 V28.3 H108.4 V74.6 H128.3 V71.1 H148.2 V60.9 H213.5 V63.6 H233.4 V65.7 H276.0"/><circle class="dot acc" cx="65.8" cy="16.4" r="4"/><circle class="dot acc down" cx="88.5" cy="28.3" r="4"/><circle class="dot acc down" cx="108.4" cy="74.6" r="4"/><circle class="dot acc up" cx="128.3" cy="71.1" r="4"/><circle class="dot acc up" cx="148.2" cy="60.9" r="4"/><circle class="dot acc down" cx="213.5" cy="63.6" r="4"/><circle class="dot acc down" cx="233.4" cy="65.7" r="4"/><text class="dl-lbl down" x="114.4" y="88.6">−36,2</text><text class="dl-lbl down" x="94.5" y="42.3">−9,3</text><text class="dl-lbl up" x="154.2" y="53.9">+7,9</text><circle class="hit" tabindex="0" cx="65.8" cy="16.4" r="10" data-v="95,0" data-t="21.09 · HW 100, CW 90"><title>95,0 · 21.09 · HW 100, CW 90</title></circle><circle class="hit" tabindex="0" cx="88.5" cy="28.3" r="10" data-v="85,7" data-t="29.09 · FA 67"><title>85,7 · 29.09 · FA 67</title></circle><circle class="hit" tabindex="0" cx="108.4" cy="74.6" r="10" data-v="49,5" data-t="06.10 · SA 34"><title>49,5 · 06.10 · SA 34</title></circle><circle class="hit" tabindex="0" cx="128.3" cy="71.1" r="10" data-v="52,3" data-t="13.10 · SA 42"><title>52,3 · 13.10 · SA 42</title></circle><circle class="hit" tabindex="0" cx="148.2" cy="60.9" r="10" data-v="60,2" data-t="20.10 · SA 72"><title>60,2 · 20.10 · SA 72</title></circle><circle class="hit" tabindex="0" cx="213.5" cy="63.6" r="10" data-v="58,1" data-t="12.11 · FA 24"><title>58,1 · 12.11 · FA 24</title></circle><circle class="hit" tabindex="0" cx="233.4" cy="65.7" r="10" data-v="56,5" data-t="19.11 · SA 40"><title>56,5 · 19.11 · SA 40</title></circle></svg></div><p class="cap">Как менялся итог за 2026/27, триместр 1: линия — точный итог после оценок дня (портал округляет его до 5: 56,5 → 55). Нажмите на точку — дата и оценки этого дня.</p></div></div><h3>Остальные</h3><div class="card rows"><div class="row" title="Т1 2025/26: 60, Т2 2025/26: 50, Т3 2025/26: 50, Т1 2026/27: 85"><div class="nm">Global Perspectives</div><div><svg width="84" height="30" viewBox="0 0 84 30" aria-hidden="true"><line class="gl" x1="0" x2="84" y1="15.0" y2="15.0"/><polyline class="ln sp" points="5.0,13.0 29.7,15.0 54.3,15.0 79.0,8.0"/><circle class="dot sp" cx="5.0" cy="13.0" r="2.5"/><circle class="dot sp" cx="29.7" cy="15.0" r="2.5"/><circle class="dot sp" cx="54.3" cy="15.0" r="2.5"/><circle class="dot acc" cx="79.0" cy="8.0" r="4"/></svg></div><div class="val">85<small>B</small></div><div class="dl"><span class="up" title="выше, чем в прошлом триместре">▲ 35</span></div></div><div class="row" title="Т1 2025/26: 60, Т2 2025/26: 65, Т3 2025/26: 55, Т1 2026/27: 50"><div class="nm">Greek</div><div><svg width="84" height="30" viewBox="0 0 84 30" aria-hidden="true"><line class="gl" x1="0" x2="84" y1="15.0" y2="15.0"/><polyline class="ln sp" points="5.0,13.0 29.7,12.0 54.3,14.0 79.0,15.0"/><circle class="dot sp" cx="5.0" cy="13.0" r="2.5"/><circle class="dot sp" cx="29.7" cy="12.0" r="2.5"/><circle class="dot sp" cx="54.3" cy="14.0" r="2.5"/><circle class="dot acc" cx="79.0" cy="15.0" r="4"/></svg></div><div class="val">50<small>E</small></div><div class="dl"><span class="down" title="ниже, чем в прошлом триместре">▼ 5</span></div></div><div class="row" title="Т1 2025/26: 85, Т2 2025/26: 65, Т3 2025/26: 65, Т1 2026/27: 85"><div class="nm">Music</div><div><svg width="84" height="30" viewBox="0 0 84 30" aria-hidden="true"><line class="gl" x1="0" x2="84" y1="15.0" y2="15.0"/><polyline class="ln sp" points="5.0,8.0 29.7,12.0 54.3,12.0 79.0,8.0"/><circle class="dot sp" cx="5.0" cy="8.0" r="2.5"/><circle class="dot sp" cx="29.7" cy="12.0" r="2.5"/><circle class="dot sp" cx="54.3" cy="12.0" r="2.5"/><circle class="dot acc" cx="79.0" cy="8.0" r="4"/></svg></div><div class="val">85<small>B</small></div><div class="dl"><span class="up" title="выше, чем в прошлом триместре">▲ 20</span></div></div><div class="row" title="Т1 2025/26: 60, Т2 2025/26: 70, Т3 2025/26: 70, Т1 2026/27: 75"><div class="nm">PE</div><div><svg width="84" height="30" viewBox="0 0 84 30" aria-hidden="true"><line class="gl" x1="0" x2="84" y1="15.0" y2="15.0"/><polyline class="ln sp" points="5.0,13.0 29.7,11.0 54.3,11.0 79.0,10.0"/><circle class="dot sp" cx="5.0" cy="13.0" r="2.5"/><circle class="dot sp" cx="29.7" cy="11.0" r="2.5"/><circle class="dot sp" cx="54.3" cy="11.0" r="2.5"/><circle class="dot acc" cx="79.0" cy="10.0" r="4"/></svg></div><div class="val">75<small>C</small></div><div class="dl"><span class="up" title="выше, чем в прошлом триместре">▲ 5</span></div></div><div class="row none" title="Т1 2025/26: 55, Т2 2025/26: 70, Т3 2025/26: 40"><div class="nm">Biology<span class="sub">нет оценок с 2025/26 Т3 (было 40)</span></div><div><svg width="84" height="30" viewBox="0 0 84 30" aria-hidden="true"><line class="gl" x1="0" x2="84" y1="15.0" y2="15.0"/><polyline class="ln sp" points="5.0,14.0 29.7,11.0 54.3,17.0"/><circle class="dot sp" cx="5.0" cy="14.0" r="2.5"/><circle class="dot sp" cx="29.7" cy="11.0" r="2.5"/><circle class="dot sp" cx="54.3" cy="17.0" r="2.5"/></svg></div><div class="val">—</div><div class="dl"><span class="flat">—</span></div></div><div class="row none" title="Т1 2025/26: 50, Т2 2025/26: 20, Т3 2025/26: 60"><div class="nm">Chemistry<span class="sub">нет оценок с 2025/26 Т3 (было 60)</span></div><div><svg width="84" height="30" viewBox="0 0 84 30" aria-hidden="true"><line class="gl" x1="0" x2="84" y1="15.0" y2="15.0"/><polyline class="ln sp" points="5.0,15.0 29.7,21.0 54.3,13.0"/><circle class="dot sp" cx="5.0" cy="15.0" r="2.5"/><circle class="dot sp" cx="29.7" cy="21.0" r="2.5"/><circle class="dot sp" cx="54.3" cy="13.0" r="2.5"/></svg></div><div class="val">—</div><div class="dl"><span class="flat">—</span></div></div><div class="row none" title="Т1 2025/26: 75, Т2 2025/26: 90, Т3 2025/26: 75"><div class="nm">P.S.H.E.<span class="sub">нет оценок с 2025/26 Т3 (было 75)</span></div><div><svg width="84" height="30" viewBox="0 0 84 30" aria-hidden="true"><line class="gl" x1="0" x2="84" y1="15.0" y2="15.0"/><polyline class="ln sp" points="5.0,10.0 29.7,7.0 54.3,10.0"/><circle class="dot sp" cx="5.0" cy="10.0" r="2.5"/><circle class="dot sp" cx="29.7" cy="7.0" r="2.5"/><circle class="dot sp" cx="54.3" cy="10.0" r="2.5"/></svg></div><div class="val">—</div><div class="dl"><span class="flat">—</span></div></div></div><details><summary>Все оценки таблицей</summary><div class="tbl card"><table><thead><tr><th>Предмет</th><th>Т1<br>2025/26</th> <th>Т2<br>2025/26</th> <th>Т3<br>2025/26</th> <th>Т1<br>2026/27</th></tr></thead><tbody><tr><td>GPA</td><td>59 E</td><td>59 E</td><td>57 E</td><td>64 D</td></tr><tr><td>Mathematics</td><td>70 C</td><td>65 D</td><td>70 C</td><td>65 D</td></tr><tr><td>Physics</td><td>50 E</td><td>70 C</td><td>50 E</td><td class="na">—</td></tr><tr><td>English SL</td><td>40 F</td><td>40 F</td><td>45 F</td><td>45 F</td></tr><tr><td>Computing</td><td>70 C</td><td>75 C</td><td>70 C</td><td>55 E</td></tr><tr><td>Global Perspectives</td><td>60 D</td><td>50 E</td><td>50 E</td><td>85 B</td></tr><tr><td>Greek</td><td>60 D</td><td>65 D</td><td>55 E</td><td>50 E</td></tr><tr><td>Music</td><td>85 B</td><td>65 D</td><td>65 D</td><td>85 B</td></tr><tr><td>PE</td><td>60 D</td><td>70 C</td><td>70 C</td><td>75 C</td></tr><tr><td>Biology</td><td>55 E</td><td>70 C</td><td>40 F</td><td class="na">—</td></tr><tr><td>Chemistry</td><td>50 E</td><td>20 F</td><td>60 D</td><td class="na">—</td></tr><tr><td>P.S.H.E.</td><td>75 C</td><td>90 A</td><td>75 C</td><td class="na">—</td></tr></tbody></table></div></details><p class="note">Вес работ в итоговой оценке менялся: 2025/26 — HW 10 · CW 20 · FA 30 · SA 40; 2026/27 — HW 10 · CW 10 · FA 10 · SA 70 (SA — итоговые контрольные). Поэтому разницу между учебными годами сравнивайте осторожно.</p><p class="note">Текущий триместр ещё идёт — оценки за него промежуточные.</p><p class="note">Стрелка и мини-график справа — итог по триместрам, разница с прошлым триместром. Предметы, где учителя не ставят оценок в дневник, показаны прочерком.</p></section>
+<footer>Данные из школьного дневника i can, страница обновляется сама 3 раза в день.
+Прошедшие сроки сдачи скрываются автоматически.</footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+(function () {
+  // ДЗ: прячем прошедшие сроки, отмечаем сегодня/завтра (время Кипра)
+  var today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Nicosia" }).format(new Date());
+  var tomorrow = new Date(new Date(today + "T00:00:00Z").getTime() + 864e5).toISOString().slice(0, 10);
+  var shown = 0, key = 0, soon = 0;
+  document.querySelectorAll("section[data-due]").forEach(function (s) {
+    var due = s.getAttribute("data-due");
+    if (due < today) { s.remove(); return; }
+    var rel = s.querySelector(".rel"), n = s.querySelectorAll(".hw").length;
+    if (due === today) { rel.textContent = "сегодня"; rel.className = "rel today"; rel.hidden = false; soon += n; }
+    else if (due === tomorrow) { rel.textContent = "завтра"; rel.className = "rel tomorrow"; rel.hidden = false; soon += n; }
+    shown += n;
+    key += s.querySelectorAll(".badge").length;
+  });
+  document.getElementById("hw-empty").hidden = shown > 0;
+  document.getElementById("hw-n").textContent = shown;
+  var lede = document.getElementById("hw-lede");
+  if (shown) lede.textContent = "Всего " + shown + (soon ? ", на сегодня и завтра " + soon : "") +
+    ", по ключевым предметам " + key + ". " + lede.textContent;
+
+  // Подсказки на точках графиков (мышь, касание и клавиатура)
+  var tip = document.getElementById("tip");
+  function show(el) {
+    var r = el.getBoundingClientRect();
+    tip.innerHTML = "";
+    var b = document.createElement("b"); b.textContent = el.getAttribute("data-v");
+    tip.appendChild(b); tip.appendChild(document.createTextNode(" · " + el.getAttribute("data-t")));
+    tip.style.left = (r.left + r.width / 2) + "px"; tip.style.top = r.top + "px"; tip.hidden = false;
+  }
+  function hide() { tip.hidden = true; }
+  document.querySelectorAll(".hit").forEach(function (el) {
+    el.addEventListener("pointerenter", function () { show(el); });
+    el.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse") hide(); });
+    el.addEventListener("click", function () { show(el); });
+    el.addEventListener("focus", function () { show(el); });
+    el.addEventListener("blur", hide);
+  });
+  document.addEventListener("pointerdown", function (ev) {
+    if (!ev.target.classList || !ev.target.classList.contains("hit")) hide();
+  });
+  window.addEventListener("scroll", hide, { passive: true });
+
+  // Активная вкладка в шапке
+  var tabs = document.querySelectorAll(".tabs a"), gs = document.getElementById("grades");
+  if (!gs) { tabs[1].remove(); return; }
+  function mark() {
+    var g = gs.getBoundingClientRect().top < window.innerHeight * 0.4;
+    tabs[0].toggleAttribute("aria-current", !g); tabs[1].toggleAttribute("aria-current", g);
+  }
+  window.addEventListener("scroll", mark, { passive: true }); mark();
+})();
+</script>
+</body>
+</html>
